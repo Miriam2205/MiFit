@@ -260,3 +260,39 @@
     -webkit-backdrop-filter: none;
   }
 }
+
+/* Login y registro tienen la barra transparente con letras blancas.
+   En el móvil el panel es claro, así que dentro del panel volvemos a letras oscuras. */
+@media (max-width: 667px) {
+  body:has(.login-container) .menu-list.open li a,
+  body:has(.register-container) .menu-list.open li a,
+  body:has(.login-container) .menu-list.open .usuario-link,
+  body:has(.register-container) .menu-list.open .usuario-link {
+    color: #1e1033;
+  }
+
+  body:has(.login-container) .menu-list.open li a:hover,
+  body:has(.register-container) .menu-list.open li a:hover,
+  body:has(.login-container) .menu-list.open li a.active,
+  body:has(.register-container) .menu-list.open li a.active {
+    color: #7c3aed;
+    background: transparent;
+  }
+
+  body:has(.login-container) .menu-list.open li a.usuario-link,
+  body:has(.register-container) .menu-list.open li a.usuario-link {
+    background: #ffffff;
+  }
+
+  body:has(.login-container) .menu-list.open .entrenamiento-select,
+  body:has(.register-container) .menu-list.open .entrenamiento-select {
+    background: #ffffff;
+    border-color: rgba(30, 16, 51, 0.18);
+    color: #1e1033;
+  }
+
+  body:has(.login-container) .menu-list.open .entrenamiento-chevron,
+  body:has(.register-container) .menu-list.open .entrenamiento-chevron {
+    color: #1e1033;
+  }
+}
