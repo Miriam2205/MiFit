@@ -28,3 +28,7 @@ build/
 *.sw?
 
 .vercel
+
+# Archivos con contrasenas: nunca se suben
+.env
+.env.*

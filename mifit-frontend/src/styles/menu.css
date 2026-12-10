@@ -1,0 +1,258 @@
+/* ===========================================================
+   MENÚ (estilo editorial). Va después de estilos-estructurales.css
+   y cambia solo el aspecto: colores planos, sin brillos ni sombras.
+   En el móvil el menú sale como un panel desde la derecha.
+   =========================================================== */
+
+.menu-list li a,
+.entrenamiento-select,
+.entrenamiento-delete,
+.entrenamientos-panel,
+.hamburguesa {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.menu-list li a {
+  color: #1e1033;
+}
+
+.menu-list li a:hover,
+.menu-list li a.active {
+  background: transparent;
+  color: #7c3aed;
+}
+
+/* Desplegable de entrenamientos */
+.entrenamiento-select {
+  border: 1px solid rgba(30, 16, 51, 0.18);
+  background: #ffffff;
+  color: #1e1033;
+  font-weight: 600;
+}
+
+.entrenamiento-select:hover,
+.entrenamiento-select:focus-visible,
+.entrenamientos-dropdown.abierto .entrenamiento-select {
+  border-color: #1e1033;
+  box-shadow: none;
+}
+
+.entrenamiento-chevron {
+  color: #1e1033;
+}
+
+.entrenamientos-panel {
+  padding: 16px;
+  background: #f4f2ee;
+  border: 1px solid rgba(30, 16, 51, 0.15);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 18px 40px rgba(30, 16, 51, 0.12);
+}
+
+.panel-ver-todos {
+  padding: 13px 14px;
+  background: #1e1033;
+  font-weight: 600;
+}
+
+.panel-ver-todos:hover {
+  background: #a855f7;
+  transform: none;
+  box-shadow: none;
+}
+
+.panel-titulo {
+  margin: 18px 2px 8px;
+  color: #6d6878;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.panel-grid,
+.panel-lista {
+  gap: 4px;
+}
+
+.panel-opcion {
+  border: 1px solid transparent;
+  background: #ffffff;
+  color: #1e1033;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel-opcion:hover,
+.panel-opcion.seleccionada {
+  border-color: #1e1033;
+  background: #ffffff;
+  color: #1e1033;
+}
+
+.panel-vacio {
+  color: #6d6878;
+  font-size: 14px;
+}
+
+/* Borrar: discreto, en rojo solo el texto y el borde */
+.entrenamiento-delete {
+  border: 1px solid rgba(168, 64, 47, 0.5);
+  background: transparent;
+  color: #a8402f;
+  font-weight: 600;
+}
+
+.entrenamiento-delete:hover:not(:disabled) {
+  background: #a8402f;
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
+}
+
+.entrenamiento-delete:disabled {
+  opacity: 0.35;
+}
+
+/* Fondo oscuro detrás del panel del móvil (solo existe en el móvil) */
+.menu-fondo {
+  display: none;
+}
+
+/* ---------- MÓVIL: panel desde la derecha ---------- */
+@media (max-width: 667px) {
+  .hamburguesa {
+    position: relative;
+    z-index: 2;
+  }
+
+  .bar {
+    background-color: #1e1033;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  /* La hamburguesa se convierte en una X */
+  .hamburguesa.is-active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hamburguesa.is-active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburguesa.is-active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .menu-list {
+    display: flex;
+    position: fixed;
+    top: var(--navbar-height);
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(86vw, 380px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 20px 20px 32px;
+    overflow-y: auto;
+    background: #f4f2ee;
+    border: 0;
+    border-left: 1px solid rgba(30, 16, 51, 0.12);
+    box-shadow: none;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    z-index: 9999;
+  }
+
+  .menu-list.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
+  }
+
+  .menu-fondo {
+    display: block;
+    position: fixed;
+    inset: var(--navbar-height) 0 0 0;
+    background: rgba(30, 16, 51, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 9998;
+  }
+
+  .menu-fondo.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .submenu-container {
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(30, 16, 51, 0.12);
+  }
+
+  .entrenamiento-select {
+    background: #ffffff;
+  }
+
+  .entrenamientos-panel {
+    box-shadow: none;
+  }
+
+  /* Enlaces grandes, uno debajo de otro, separados por líneas */
+  .menu-list li a {
+    width: 100%;
+    min-height: 0;
+    padding: 18px 0;
+    justify-content: flex-start;
+    background: transparent;
+    color: #1e1033;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid rgba(30, 16, 51, 0.12);
+  }
+
+  .menu-list li a.active,
+  .menu-list li a:hover {
+    background: transparent;
+    color: #7c3aed;
+    box-shadow: none;
+  }
+
+  /* El icono de perfil: redondo y pequeño, no estirado */
+  .menu-list li a.usuario-link {
+    width: 56px;
+    height: 56px;
+    margin-top: 20px;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid rgba(30, 16, 51, 0.18);
+    background: #ffffff;
+  }
+
+  .menu-list li a.usuario-link svg {
+    font-size: 44px !important;
+  }
+
+  .menu-list li a.usuario-link:hover,
+  .menu-list li a.usuario-link.active {
+    background: #1e1033;
+    border-color: #1e1033;
+    color: #ffffff;
+  }
+}
+
+/* El desenfoque del menú haría que el panel fijo se quede dentro de la barra: en el móvil lo quitamos */
+@media (max-width: 667px) {
+  .Navbar,
+  body:has(.ed-pagina) .Navbar {
+    background: #f4f2ee;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import '../styles/registro.css'
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 
 export const Register = () => {
   const API_URL = import.meta.env.VITE_EXPRESS || import.meta.env.VITE_API_URL 
@@ -18,6 +19,8 @@ export const Register = () => {
   });
   //Guardamos mensajes de error si falla 
   const [error, setError] = useState('')
+  //Estado para mostrar u ocultar la contraseña con el icono del ojo
+  const [verPassword, setVerPassword] = useState(false)
   const nombreInputRef = useRef(null)
   const errorMessageRef = useRef(null)
   const navigate = useNavigate()
@@ -85,7 +88,12 @@ export const Register = () => {
 
         <input className="inputformulario" type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
 
-        <input className="inputformulario" type="password" name="password" placeholder="Contraseña" value={formData.password} onChange={handleChange} required />
+        <div className="password-wrapper">
+          <input className="inputformulario" type={verPassword ? "text" : "password"} name="password" placeholder="Contraseña" value={formData.password} onChange={handleChange} required />
+          <button type="button" className="ver-password" onClick={() => setVerPassword(!verPassword)} aria-label={verPassword ? "Ocultar contraseña" : "Mostrar contraseña"}>
+            {verPassword ? <FiEyeOff /> : <FiEye />}
+          </button>
+        </div>
 
         <input className="inputformulario" type="number" name="edad" placeholder="Edad" value={formData.edad} onChange={handleChange} required />
         

@@ -52,7 +52,9 @@ const entrenamientoSchema = new mongoose.Schema({
         repeticiones:Number,
         kg:Number,
         descanso:String,
-        sensaciones:String
+        sensaciones:String,
+        grupo:String,   // grupo muscular (pecho, pierna...) para enseñar una foto si no hay otra
+        imagen:String   // foto que sube la persona (guardada como texto, ya reducida en el navegador)
       }]
 }, { collection : 'entrenamiento' });
 

@@ -1,93 +1,173 @@
-﻿
-/*Estilos de la página comunidad */
-.comunidad {
-  padding: 2rem;
-  max-width: 900px;
-  margin: 0 auto;
+/* ===========================================================
+   COMUNIDAD (estilo editorial, ver editorial.css)
+   =========================================================== */
+
+.comunidad-cabecera {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 440px);
+  align-items: end;
+  gap: 32px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 64px);
+  background: var(--ed-tinta);
+  color: #ffffff;
 }
 
-.comunidad h1 {
-  font-size: 2.2rem;
-  margin-bottom: 0.5rem;
+.comunidad-cabecera .ed-mono {
+  color: rgba(255, 255, 255, 0.65);
 }
 
-.comunidad p {
-  color: #555;
-  margin-bottom: 2rem;
+.comunidad-cabecera h1 {
+  margin: 12px 0 0;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
 }
 
-.comunidad h2 {
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
+.comunidad-cabecera p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 17px;
+  line-height: 1.5;
 }
 
-/* Tarjetas generales */
-.card {
-  background-color: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 1rem 1.2rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+/* Publicaciones a la izquierda; retos y ranking a la derecha */
+.comunidad-rejilla {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+  align-items: start;
 }
 
-.card-header {
+.comunidad-lateral {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 0.8rem;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.usuario-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #e5e7eb;
+.comunidad-bloque {
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 14px;
+  background: #ffffff;
 }
 
-.card strong {
-  display: block;
-  font-size: 1.05rem;
+.comunidad-bloque h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.card p {
-  margin: 0.3rem 0;
-  color: #333;
-}
-
-.card-likes {
+/* PUBLICACIONES */
+.comunidad-post {
   display: flex;
   gap: 16px;
-  margin-top: 10px;
-  color: #6b7280;
+  padding: 18px 0;
+  border-top: 1px solid var(--ed-linea);
+}
+
+.comunidad-avatar {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comunidad-post strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.comunidad-post p {
+  margin: 4px 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.comunidad-post-datos {
+  color: var(--ed-gris);
   font-size: 14px;
 }
 
-/* Barra de progreso */
-.barra {
-  width: 100%;
+/* RETOS */
+.comunidad-retos {
+  background: var(--ed-salvia);
+}
+
+.comunidad-reto + .comunidad-reto {
+  margin-top: 18px;
+}
+
+.comunidad-reto-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.comunidad-reto-cabecera strong {
+  font-weight: 600;
+}
+
+.comunidad-barra {
   height: 10px;
-  background-color: #eee;
-  border-radius: 20px;
   overflow: hidden;
-  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: rgba(30, 16, 51, 0.12);
 }
 
-.barra-progreso {
+.comunidad-barra-progreso {
   height: 100%;
-  background-color: #a855f7; 
-  width: 100%; 
+  border-radius: 999px;
+  background: var(--ed-tinta);
 }
 
-/* Ranking */
-ol {
-  margin-top: 1rem;
-  padding-left: 1.5rem;
+/* RANKING */
+.comunidad-ranking {
+  background: var(--ed-tinta);
+  color: #ffffff;
 }
 
-ol li {
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+.comunidad-ranking ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comunidad-ranking li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1.2rem;
+}
+
+.comunidad-ranking li strong {
+  flex: 1;
+  font-weight: 600;
+}
+
+.comunidad-ranking li span:last-child {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+}
+
+.comunidad-puesto {
+  width: 2ch;
+  color: var(--ed-morado);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .comunidad-cabecera,
+  .comunidad-rejilla {
+    grid-template-columns: 1fr;
+  }
 }

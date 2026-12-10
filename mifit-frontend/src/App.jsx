@@ -6,7 +6,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Menu } from "./componentes/NavBar.jsx";
 import { Footer } from "./componentes/Footer.jsx";
 
-import { EntrenamientoCard } from "./componentes/EntrenamientoCard.jsx";
+import { Inicio } from "./pages/Inicio.jsx";
 import { EntrenamientoTorso } from "./pages/EntrenamientoTorso.jsx";
 import { EntrenamientoPierna } from "./pages/EntrenamientoPierna.jsx";
 import { EntrenamientoDominada } from "./pages/Dominada.jsx";
@@ -25,11 +25,13 @@ import { EntrenamientoAvanzado } from "./pages/Avanzado.jsx";
 import { AnadirEntrenamiento } from "./componentes/AnadirEntrenamiento.jsx";
 import { ListaEjercicios } from "./componentes/Listaejercicios.jsx";
 import { DetalleEntrenamiento } from "./pages/DetalleEntrenamiento.jsx";
+import { TodasLasRutinas } from "./pages/TodasLasRutinas.jsx";
 
 
 import { Login } from "./pages/LoginPage.jsx";
 import { Register } from "./pages/Registro.jsx";
 import { Consejos } from "./pages/Consejos.jsx";
+import { ArticuloGuia } from "./pages/ArticuloGuia.jsx";
 import { Perfil } from "./pages/Perfil.jsx";
 import { EditarPerfil } from "./pages/EditarPerfil.jsx";
 import { Comunidad } from "./pages/Comunidad.jsx";
@@ -51,7 +53,7 @@ PrivateRoute.propTypes = {
 };
 
 function App() {
-  const { isAuthenticated, authReady } = useAuth();
+  const { authReady } = useAuth();
   const location = useLocation();
   const esAuthPage = location.pathname === "/login" || location.pathname === "/register";
 
@@ -70,12 +72,11 @@ function App() {
           <Route path="/register" element={<Register />} />
 
           {/* HOME*/}
-          <Route
-            path="/"
-            element={isAuthenticated ? <EntrenamientoCard /> : <Navigate to="/login" replace />}
-          />
+          {/* Abierta a todos: si no hay sesión, la home invita a crear una cuenta */}
+          <Route path="/" element={<Inicio />} />
 
           {/* RUTAS DE ENTRENAMIENTO */}
+          <Route path="/entrenamientos" element={<TodasLasRutinas />} />
           <Route path="/torso" element={<EntrenamientoTorso />} />
           <Route path="/pierna" element={<EntrenamientoPierna />} />
           <Route path="/dominada" element={<EntrenamientoDominada />} />
@@ -101,8 +102,10 @@ function App() {
           <Route path="/editar-perfil" element={<PrivateRoute><EditarPerfil /></PrivateRoute>} />
           <Route path="/comunidad" element={<PrivateRoute><Comunidad /></PrivateRoute>} />
 
-          {/* CONSEJOS */}
+          {/* GUÍA (antes "Consejos": /consejos sigue funcionando) */}
           <Route path="/consejos" element={<Consejos/>}/>
+          <Route path="/guia" element={<Consejos/>}/>
+          <Route path="/guia/:id" element={<ArticuloGuia/>}/>
           {/* por si te equivocas de ruta: muestra algo */}
           <Route path="*" element={<h1>404 - Ruta no encontrada</h1>} />
 

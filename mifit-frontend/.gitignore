@@ -29,3 +29,48 @@ build/
 *.sw?
 
 .vercel
+
+# Archivos con contrasenas: nunca se suben
+.env
+.env.*
+
+# Fotos antiguas con nombres largos (ya renombradas). Se pueden borrar.
+/public/Kazzandra*
+/public/The Horse Champ*
+/public/curl martillo.gif
+/public/dead bug.gif
+/public/Der Spiegel by Holger Pooten.jpg
+/public/face pull.webp
+/public/Fitness Photography Inspiration.jpg
+/public/Hybrid training_ Build strength, endurance and all-around athleticism.jpg
+/public/Kettlebell movements to incorporate into training.jpg
+/public/l shit.gif
+/public/Master The Lat Pulldown_ Benefits, Form and Grip Variations.jpg
+/public/Photography • Instagram.jpg
+/public/Pilates Photo Inspo.jpg
+/public/Power Moves in a Minimalist Fitness Space (AI).jpg
+/public/rueda abdominal.gif
+/public/sentadilla hack.gif
+/public/Sharif Fennell*
+/public/subida cajon.gif
+/public/The Cobalt Collection.jpg
+/public/when the pre-workout*
+/public/descarga (52).jpg
+/public/descarga (53).jpg
+/public/descarga (54).jpg
+/public/descarga (55).jpg
+/public/descarga (56).jpg
+/public/descarga (57).jpg
+/public/descarga (58).jpg
+/public/descarga (61).jpg
+/public/descarga (62).jpg
+/public/descarga (63).jpg
+/public/descarga (64).jpg
+/public/descarga (65).jpg
+/public/descarga (66).jpg
+/public/descarga (67).jpg
+/public/descarga (68).jpg
+/public/descarga (69).jpg
+/public/descarga (70).jpg
+/public/descarga (71).jpg
+/public/descarga (72).jpg

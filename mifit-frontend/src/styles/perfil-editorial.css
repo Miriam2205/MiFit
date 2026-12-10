@@ -1,0 +1,488 @@
+/* ===========================================================
+   PERFIL Y EDITAR PERFIL (estilo editorial, ver editorial.css)
+   =========================================================== */
+
+/* Texto solo para lectores de pantalla */
+.ed-solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- CABECERA ---------- */
+.perfil-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 64px);
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.perfil-cabecera h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.perfil-cabecera p {
+  max-width: 560px;
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.perfil-cabecera-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.perfil-boton-claro {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.perfil-boton-claro:hover {
+  background: #ffffff;
+  color: var(--ed-tinta);
+}
+
+.perfil-aviso {
+  margin: 0;
+  padding: 16px clamp(20px, 3vw, 40px);
+  background: #f3dcd8;
+  color: #a8402f;
+  font-weight: 600;
+}
+
+/* ---------- CIFRAS ---------- */
+.perfil-cifras {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.perfil-cifras div {
+  padding: clamp(18px, 2vw, 28px);
+  background: #ffffff;
+}
+
+.perfil-cifras dt {
+  color: var(--ed-gris);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.perfil-cifras dd {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.perfil-cifras small {
+  color: var(--ed-gris);
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* ---------- BLOQUES ---------- */
+.perfil-rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 10px;
+}
+
+.perfil-bloque {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 40px);
+  background: #ffffff;
+}
+
+.perfil-bloque-cabecera {
+  margin-bottom: 24px;
+}
+
+.perfil-bloque-cabecera--fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.perfil-bloque-cabecera h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.perfil-bloque-cabecera p {
+  margin: 8px 0 0;
+  color: var(--ed-gris);
+  font-size: 15px;
+}
+
+/* ---------- CUADRANTE ---------- */
+/* Las semanas se reparten todo el ancho y cada día es un cuadrado */
+.perfil-cuadrante {
+  --hueco: 4px;
+}
+
+.cuadrante {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: var(--hueco);
+}
+
+.cuadrante-dias {
+  display: grid;
+  grid-template-rows: 16px repeat(7, 1fr);
+  gap: var(--hueco);
+  color: var(--ed-gris);
+  font-size: 11px;
+  align-items: center;
+}
+
+.cuadrante-dias::before {
+  content: "";
+}
+
+.cuadrante-rejilla {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--hueco);
+}
+
+.cuadrante-semana {
+  display: grid;
+  grid-template-rows: 16px repeat(7, auto);
+  gap: var(--hueco);
+  min-width: 0;
+}
+
+.cuadrante-mes {
+  overflow: visible;
+  color: var(--ed-gris);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.cuadrante-dia {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Un solo color (morado), de claro a oscuro según los entrenos de ese día */
+.cuadrante-dia--0 { background: #e9e6df; }
+.cuadrante-dia--1 { background: #d8b4fe; }
+.cuadrante-dia--2 { background: #a855f7; }
+.cuadrante-dia--3 { background: #6b21a8; }
+.cuadrante-dia--futuro { background: transparent; }
+
+.cuadrante-leyenda {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 14px;
+  color: var(--ed-gris);
+  font-size: 12px;
+}
+
+.cuadrante-leyenda .cuadrante-dia {
+  width: 12px;
+  height: 12px;
+  aspect-ratio: auto;
+}
+
+/* ---------- META ---------- */
+.perfil-meta {
+  background: var(--ed-salvia);
+}
+
+.perfil-meta-cifra {
+  margin: 0;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.perfil-meta-cifra span {
+  color: rgba(30, 16, 51, 0.6);
+  font-size: 0.3em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.perfil-meta-barra {
+  height: 10px;
+  margin: 20px 0 14px;
+  background: rgba(30, 16, 51, 0.12);
+}
+
+.perfil-meta-barra span {
+  display: block;
+  height: 100%;
+  background: var(--ed-tinta);
+  transition: width 0.6s ease;
+}
+
+.perfil-meta-texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* ---------- GRÁFICA ---------- */
+.grafica-zona {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 2px;
+  height: 220px;
+  border-bottom: 1px solid var(--ed-tinta);
+}
+
+.grafica-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(30, 16, 51, 0.35);
+  pointer-events: none;
+}
+
+.grafica-meta span {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  color: var(--ed-gris);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.grafica-columna {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.grafica-barra {
+  display: block;
+  width: min(70%, 34px);
+  min-height: 2px;
+  background: #a855f7;
+  transition: background 0.15s ease;
+}
+
+.grafica-columna.activa .grafica-barra,
+.grafica-columna:focus-visible .grafica-barra {
+  background: #6b21a8;
+}
+
+.grafica-columna:focus-visible {
+  outline: 2px solid var(--ed-tinta);
+  outline-offset: 2px;
+}
+
+.grafica-valor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-bottom: 6px;
+  color: var(--ed-tinta);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.grafica-ejes {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  margin-top: 8px;
+  color: var(--ed-gris);
+  font-size: 12px;
+}
+
+.grafica-ejes span {
+  white-space: nowrap;
+}
+
+.grafica-detalle {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  color: var(--ed-gris);
+  font-size: 14px;
+}
+
+/* ---------- ÚLTIMOS ENTRENOS ---------- */
+.perfil-ultimos {
+  background: var(--ed-papel-2);
+}
+
+.perfil-ultimos ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil-ultimos li a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ed-linea);
+  color: var(--ed-tinta);
+  text-decoration: none;
+}
+
+.perfil-ultimos li:last-child a {
+  border-bottom: 1px solid var(--ed-linea);
+}
+
+.perfil-ultimos strong {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.perfil-ultimos li a span {
+  color: var(--ed-gris);
+  font-size: 14px;
+}
+
+.perfil-ultimos li a:hover strong {
+  color: var(--ed-morado-oscuro);
+}
+
+.perfil-vacio {
+  margin: 0;
+  color: var(--ed-gris);
+}
+
+/* ---------- DATOS ---------- */
+.perfil-datos dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.perfil-datos dl div {
+  padding-top: 10px;
+  border-top: 1px solid var(--ed-tinta);
+}
+
+.perfil-datos dt {
+  color: var(--ed-gris);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.perfil-datos dd {
+  margin: 6px 0 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- EDITAR PERFIL ---------- */
+.editar-perfil-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.editar-perfil-ancho-2 {
+  grid-column: span 2;
+}
+
+.editar-perfil-ancho {
+  grid-column: 1 / -1;
+}
+
+.editar-perfil-form .ed-input:disabled {
+  color: var(--ed-gris);
+  cursor: not-allowed;
+}
+
+.editar-perfil-form textarea.ed-input {
+  resize: vertical;
+}
+
+.editar-perfil-guardar {
+  justify-self: start;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+  .perfil-cifras {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .perfil-rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-datos dl,
+  .editar-perfil-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .perfil-cifras {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .perfil-datos dl,
+  .editar-perfil-form {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-cuadrante {
+    --hueco: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .editar-perfil-ancho-2 {
+    grid-column: auto;
+  }
+}

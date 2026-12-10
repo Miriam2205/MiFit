@@ -1,0 +1,819 @@
+/* ===========================================================
+   PÁGINA DE ENTRENAMIENTO (estilo oscuro + cristal)
+   Lateral izquierdo fijo + lista de ejercicios a la derecha.
+   Pensada para reutilizarla en todas las páginas de músculos.
+   =========================================================== */
+
+/* FUENTE OUTFIT */
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body:has(.entreno-pagina) {
+  background: #0b0a12;
+}
+
+.entreno-pagina {
+  /* Quitamos el hueco del navbar y del padding para que llegue arriba del todo */
+  margin: calc(-1.5rem - var(--navbar-height, 88px)) -1.5rem -1.5rem;
+  min-height: 100vh;
+  color: #ffffff;
+  background:
+    radial-gradient(900px 600px at 90% 30%, rgba(168, 85, 247, 0.16), transparent 70%),
+    radial-gradient(700px 500px at 50% 100%, rgba(124, 58, 237, 0.12), transparent 70%),
+    #0b0a12;
+}
+
+/* ---------- DOS COLUMNAS ---------- */
+.entreno-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 38%) 1fr;
+  align-items: start;
+}
+
+/* ---------- LATERAL IZQUIERDO (FIJO) ---------- */
+.entreno-lateral {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--navbar-height, 88px) + 32px) 3.5vw 56px;
+  background-size: cover;
+  background-position: center 30%;
+  overflow: hidden;
+}
+
+.entreno-lateral::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 10, 18, 0.55) 0%, rgba(11, 10, 18, 0.35) 35%, rgba(11, 10, 18, 0.85) 80%, #0b0a12 100%),
+    linear-gradient(90deg, rgba(11, 10, 18, 0.3) 0%, rgba(11, 10, 18, 0.5) 55%, rgba(11, 10, 18, 0.85) 82%, #0b0a12 100%);
+}
+
+.entreno-lateral-contenido {
+  position: relative;
+  width: 100%;
+}
+
+.entreno-etiqueta {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(168, 85, 247, 0.6);
+  color: #e9d5ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.entreno-titulo {
+  margin: 0;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.entreno-intro {
+  margin: 16px 0 0;
+  max-width: 440px;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
+}
+
+.entreno-datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entreno-datos li {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.entreno-datos li span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Pestañas para cambiar de nivel */
+.entreno-niveles-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.entreno-niveles-tabs a {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 999px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.entreno-niveles-tabs a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.entreno-niveles-tabs a.activo {
+  color: #ffffff;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+}
+
+.entreno-link-sec {
+  display: inline-block;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.entreno-link-sec:hover {
+  color: #ffffff;
+}
+
+/* ---------- LADO DERECHO ---------- */
+.entreno-contenido {
+  padding: calc(var(--navbar-height, 88px) + 32px) 3vw 64px;
+  min-width: 0;
+}
+
+.entreno-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Tarjeta de ejercicio */
+.entreno-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.entreno-card:hover {
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 24px 60px rgba(124, 58, 237, 0.22);
+}
+
+.entreno-card-top {
+  display: grid;
+  grid-template-columns: minmax(200px, 42%) 1fr;
+  gap: 24px;
+}
+
+/* Hueco para la imagen o el vídeo */
+.entreno-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1a1626;
+}
+
+.entreno-media img,
+.entreno-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.entreno-card:hover .entreno-media img,
+.entreno-card:hover .entreno-media video {
+  transform: scale(1.05);
+}
+
+/* Superseries: dos vídeos o imágenes lado a lado */
+.entreno-media-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+
+.entreno-media-doble img,
+.entreno-media-doble video {
+  min-width: 0;
+}
+
+.entreno-media-vacia {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-weight: 600;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(168, 85, 247, 0.25), transparent 65%),
+    #16121f;
+  border: 1px dashed rgba(168, 85, 247, 0.4);
+  border-radius: 16px;
+}
+
+.entreno-media-vacia span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.3);
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.entreno-numero {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.45);
+}
+
+/* Texto del ejercicio */
+.entreno-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.entreno-tipo {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.entreno-tipo--calentamiento {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fcd34d;
+}
+
+.entreno-nombre {
+  margin: 12px 0 8px;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.entreno-descripcion {
+  margin: 0;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.entreno-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entreno-stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.entreno-stats strong {
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.entreno-stats span {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c084fc;
+}
+
+/* Instrucciones paso a paso */
+.entreno-instrucciones {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Outfit', 'Manrope', sans-serif;
+}
+
+.entreno-pasos h3 {
+  margin: 0 0 10px;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e9d5ff;
+}
+
+.entreno-pasos ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.entreno-pasos li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14.5px;
+  line-height: 1.5;
+  counter-increment: paso;
+}
+
+.entreno-pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.25);
+  color: #e9d5ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.entreno-notas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.entreno-nota {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.entreno-nota strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.entreno-nota--consejo {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.entreno-nota--consejo strong {
+  color: #86efac;
+}
+
+.entreno-nota--error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.entreno-nota--error strong {
+  color: #fca5a5;
+}
+
+/* Botón volver */
+.entreno-volver {
+  align-self: center;
+  margin-top: 18px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.entreno-volver:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Títulos de cada día (rutinas organizadas por días, como Calistenia) */
+.entreno-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.entreno-dia + .entreno-dia {
+  margin-top: 24px;
+}
+
+.entreno-dia-titulo {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 4px solid #a855f7;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* Pestañas de enfoque (por ejemplo en Pierna) */
+.entreno-enfoques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.entreno-enfoque {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.entreno-enfoque:hover {
+  color: #ffffff;
+  border-color: rgba(168, 85, 247, 0.5);
+}
+
+.entreno-enfoque strong {
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.entreno-enfoque span {
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.entreno-enfoque.activo {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(124, 58, 237, 0.25));
+  border-color: #a855f7;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+}
+
+.entreno-datos li.entreno-dato-ancho {
+  grid-column: span 2;
+}
+
+/* ---------- TARJETAS DE NIVEL (Fácil / Intermedio / Difícil) ---------- */
+.entreno-niveles {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.entreno-niveles-titulo {
+  margin: 0 0 4px;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.nivel-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  align-items: center;
+  gap: 22px;
+  padding: 14px;
+  border-radius: 22px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nivel-card:hover {
+  color: #ffffff;
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 20px 50px rgba(124, 58, 237, 0.25);
+}
+
+.nivel-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.nivel-card-etiqueta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nivel-card--facil .nivel-card-etiqueta { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+.nivel-card--intermedio .nivel-card-etiqueta { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+.nivel-card--dificil .nivel-card-etiqueta { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+
+.nivel-card h3 {
+  margin: 10px 0 6px;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.nivel-card p {
+  margin: 0;
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+}
+
+.nivel-card-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nivel-card-datos span {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.nivel-card-flecha {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  font-size: 20px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.nivel-card:hover .nivel-card-flecha {
+  transform: translateX(4px);
+}
+
+/* ---------- HEADER TRANSPARENTE Y LOGO BLANCO ---------- */
+/* Fondo oscuro de cristal: así las tarjetas no se ven por detrás del menú al hacer scroll */
+body:has(.entreno-pagina) .Navbar {
+  background: rgba(11, 10, 18, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: none;
+  box-shadow: none;
+}
+
+body:has(.entreno-pagina) .menu-list li a,
+body:has(.entreno-pagina) .usuario-link {
+  color: #ffffff;
+}
+
+body:has(.entreno-pagina) .menu-list li a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+body:has(.entreno-pagina) .entrenamiento-select {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+body:has(.entreno-pagina) .entrenamiento-chevron {
+  color: #ffffff;
+}
+
+body:has(.entreno-pagina) .bar {
+  background-color: #ffffff;
+}
+
+body:has(.entreno-pagina) .logoMifit {
+  content: url('/logomifit-blanco.svg');
+}
+
+/* Footer a juego */
+body:has(.entreno-pagina) .Footer {
+  background: #0b0a12;
+  border-top: none;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- PANTALLAS MEDIANAS ---------- */
+@media (max-width: 1200px) {
+  .entreno-card-top {
+    grid-template-columns: 1fr;
+  }
+
+  .entreno-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .entreno-instrucciones {
+    grid-template-columns: 1fr;
+  }
+
+  .nivel-card {
+    grid-template-columns: 150px 1fr auto;
+  }
+}
+
+/* ---------- MÓVIL: UNA SOLA COLUMNA ---------- */
+@media (max-width: 860px) {
+  .entreno-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .entreno-lateral::before {
+    background: linear-gradient(180deg, rgba(11, 10, 18, 0.55) 0%, rgba(11, 10, 18, 0.4) 35%, #0b0a12 100%);
+  }
+
+  .entreno-lateral {
+    position: relative;
+    height: auto;
+    min-height: 60vh;
+    padding: calc(var(--navbar-height, 88px) + 24px) 1.25rem 36px;
+  }
+
+  .entreno-contenido {
+    padding: 24px 1rem 48px;
+  }
+
+  .entreno-card {
+    padding: 14px;
+  }
+
+  .nivel-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nivel-card-flecha {
+    display: none;
+  }
+}
+
+/* Pestañas de días (rutinas organizadas por días, como Calistenia) */
+.entreno-dias-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-x: auto;
+  scroll-margin-top: 90px;
+}
+
+.entreno-dias-tabs button {
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.entreno-dias-tabs button strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.entreno-dias-tabs button span {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.entreno-dias-tabs button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.entreno-dias-tabs button.activo {
+  color: #ffffff;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+}

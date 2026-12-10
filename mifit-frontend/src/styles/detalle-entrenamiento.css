@@ -1,104 +1,102 @@
-﻿.detalle-container {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: #f8f9fb;
-    border-radius: 12px;
+/* ===========================================================
+   DETALLE DE UN ENTRENAMIENTO GUARDADO
+   Usa el estilo de las rutinas (rutina.css) y el editorial (editorial.css).
+   =========================================================== */
+
+/* ---------- CABECERA ---------- */
+.detalle-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 64px);
+  background: var(--ed-tinta);
+  color: #ffffff;
 }
 
-.volver-btn {
-    background: transparent;
-    border: none;
-    color: #a855f7;
-    font-size: 16px;
-    cursor: pointer;
-    margin-bottom: 1.5rem;
-    transition: color 0.2s ease;
+.detalle-volver {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.volver-btn:hover {
-    color: #6b1fb8;
+.detalle-volver:hover {
+  color: #ffffff;
 }
 
-.detalle-header {
-    margin-bottom: 2rem;
-    border-bottom: 2px solid #e5e7eb;
-    padding-bottom: 1.5rem;
+.detalle-cabecera h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
 }
 
-.detalle-header h1 {
-    font-size: 2rem;
-    margin: 0 0 1rem 0;
-    color: #111827;
+.detalle-cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  margin: 8px 0 0;
 }
 
-.detalle-header p {
-    margin: 0.5rem 0;
-    color: #4b5563;
-    font-size: 15px;
+.detalle-cifras div {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-.nivel,
-.material,
-.duracion {
-    display: inline-block;
-    margin-right: 2rem;
+.detalle-cifras dt {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.ejercicios-lista {
-    margin-top: 2rem;
+.detalle-cifras dd {
+  margin: 4px 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 600;
 }
 
-.ejercicios-lista h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: #111827;
+/* ---------- EJERCICIOS ---------- */
+.detalle-ejercicios {
+  display: grid;
+  gap: 10px;
 }
 
-.ejercicio-item {
-    background: white;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    border-radius: 10px;
-    border-left: 4px solid #a855f7;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-    list-style: none;
+/* Hasta 4 datos por ejercicio (series, repeticiones, kg, descanso) */
+.detalle .rut-ejercicio-datos {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
 }
 
-.ejercicio-item h3 {
-    margin: 0 0 1rem 0;
-    color: #111827;
-    font-size: 1.1rem;
+/* Hueco cuando no hay imagen: blanco para que se distinga del fondo beige */
+.detalle .rut-media {
+  background: #ffffff;
 }
 
-.ejercicio-item p {
-    margin: 0.5rem 0;
-    color: #4b5563;
-    font-size: 14px;
+/* Mensajes (cargando, error, sin ejercicios) */
+.detalle-mensaje {
+  padding: clamp(28px, 4vw, 56px);
+  background: #ffffff;
+  color: var(--ed-gris);
+  font-size: 17px;
 }
 
-.ejercicio-item strong {
-    color: #111827;
+.detalle-mensaje p {
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-    .detalle-container {
-        padding: 1rem;
-    }
+/* La imagen y su crédito van juntos y se quedan fijos al bajar */
+.detalle-media {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--navbar-height, 88px) + 20px);
+}
 
-    .detalle-header h1 {
-        font-size: 1.5rem;
-    }
-
-    .nivel,
-    .material,
-    .duracion {
-        display: block;
-        margin-right: 0;
-        margin-bottom: 0.5rem;
-    }
-
-    .ejercicio-item {
-        padding: 1rem;
-    }
+.detalle-media .rut-media {
+  position: static;
 }

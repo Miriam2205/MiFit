@@ -1,0 +1,286 @@
+/* ===========================================================
+   AÑADIR ENTRENAMIENTO (estilo editorial, ver editorial.css)
+   =========================================================== */
+
+.anadir-cabecera {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 440px);
+  align-items: end;
+  gap: 32px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 64px);
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.anadir-cabecera .ed-mono {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.anadir-cabecera h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.anadir-cabecera p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.anadir-rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.anadir-bloque {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.anadir-paso {
+  color: var(--ed-morado);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.anadir-bloque h2 {
+  margin: 6px 0 22px;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.anadir-bloque h2 span {
+  color: var(--ed-gris);
+  font-weight: 600;
+}
+
+.anadir-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.anadir-campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.ed-boton--tinta {
+  background: var(--ed-tinta);
+}
+
+.ed-boton--tinta:hover {
+  background: var(--ed-morado);
+}
+
+.anadir-boton-ejercicio {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+
+/* LISTA */
+.anadir-lista {
+  background: var(--ed-papel-2);
+}
+
+.anadir-lista ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anadir-lista li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ed-linea);
+}
+
+.anadir-lista li:last-child {
+  border-bottom: 1px solid var(--ed-linea);
+}
+
+.anadir-lista-numero {
+  width: 2ch;
+  color: var(--ed-morado);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.anadir-lista li strong {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.anadir-lista-datos {
+  color: var(--ed-gris);
+}
+
+.anadir-quitar {
+  padding: 7px 12px;
+  border: 1px solid var(--ed-linea);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ed-tinta);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.anadir-quitar:hover {
+  border-color: #a8402f;
+  color: #a8402f;
+}
+
+.anadir-vacio {
+  margin: 0;
+  color: var(--ed-gris);
+}
+
+.anadir-guardar {
+  align-self: flex-start;
+  margin-top: 26px;
+  padding: 16px 30px;
+  font-size: 17px;
+}
+
+@media (max-width: 900px) {
+  .anadir-cabecera,
+  .anadir-rejilla {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .anadir-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .anadir-lista li {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- IMAGEN DEL EJERCICIO ---------- */
+/* Vista previa mientras escribes el nombre */
+.anadir-vista {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 10px;
+  background: var(--ed-papel-2);
+}
+
+.anadir-vista-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.anadir-vista-media img,
+.anadir-vista-media video,
+.anadir-miniatura img,
+.anadir-miniatura video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.anadir-vista p {
+  margin: 0;
+  color: var(--ed-gris);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.anadir-vista strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ed-tinta);
+  font-size: 17px;
+}
+
+.anadir-vista-nada {
+  margin: 18px 0 0;
+  color: var(--ed-gris);
+  font-size: 14px;
+}
+
+/* Miniatura en la lista */
+.anadir-miniatura {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+@media (max-width: 520px) {
+  .anadir-vista {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- GRUPO MUSCULAR Y FOTO PROPIA ---------- */
+.anadir-etiqueta {
+  color: var(--ed-gris);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.anadir-foto-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* El botón "Subir foto" es una etiqueta que abre el selector de archivos */
+.ed-campo .anadir-subir {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 16px;
+  border: 1px solid var(--ed-tinta);
+  background: transparent;
+  color: var(--ed-tinta);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ed-campo .anadir-subir:hover {
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.anadir-subir input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+select.ed-input {
+  appearance: auto;
+  cursor: pointer;
+}
+
+.anadir-vista .credito-wger {
+  margin-top: 6px;
+  font-size: 12px;
+}

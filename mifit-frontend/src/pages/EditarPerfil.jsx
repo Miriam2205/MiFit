@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Toast } from '../componentes/Toast';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../hooks/useToast';
-import '../styles/Perfil.css'
+import '../styles/reset.css'
+import '../styles/editorial.css'
+import '../styles/perfil-editorial.css'
 
 const API_URL = import.meta.env.VITE_EXPRESS || import.meta.env.VITE_API_URL
 
@@ -102,102 +104,55 @@ export const EditarPerfil = () => {
         }
     }
 
+    // Campo con su etiqueta
+    const campo = (etiqueta, nombre, props = {}) => (
+        <div className="ed-campo">
+            <label htmlFor={nombre}>{etiqueta}</label>
+            <input id={nombre} name={nombre} className="ed-input" value={user[nombre] ?? ''} onChange={handleChange} {...props} />
+        </div>
+    )
+
     return (
-        <div className="perfil-container">
-            <div className="perfil-header">
-                <h1>Editar Perfil</h1>
-                <button className="btn-logout" onClick={() => navigate('/perfil')}>Volver</button>
-            </div>
-
-            {error && <div className="error-message">{error}</div>}
-
-            <div className="perfil-info">
-                <div className="info-card">
-                    <h3>Información Personal</h3>
-                    <form onSubmit={handleSubmit}>
-                        <div className="form-group">
-                            <label htmlFor="nombre">Nombre:</label>
-                            <input
-                                type="text"
-                                id="nombre"
-                                name="nombre"
-                                value={user.nombre}
-                                onChange={handleChange}
-                                disabled
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label htmlFor="email">Email:</label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                value={user.email}
-                                onChange={handleChange}
-                                disabled
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label htmlFor="edad">Edad:</label>
-                            <input
-                                ref={edadInputRef}
-                                type="number"
-                                id="edad"
-                                name="edad"
-                                value={user.edad}
-                                onChange={handleChange}
-                                placeholder="Ej: 25"
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label htmlFor="peso">Peso (kg):</label>
-                            <input
-                                type="number"
-                                id="peso"
-                                name="peso"
-                                value={user.peso}
-                                onChange={handleChange}
-                                placeholder="Ej: 75"
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label htmlFor="altura">Altura (cm):</label>
-                            <input
-                                type="number"
-                                id="altura"
-                                name="altura"
-                                value={user.altura}
-                                onChange={handleChange}
-                                placeholder="Ej: 180"
-                            />
-                        </div>
-
-                        <div className="form-group">
-                            <label htmlFor="objetivo">Objetivo:</label>
-                            <textarea
-                                id="objetivo"
-                                name="objetivo"
-                                value={user.objetivo}
-                                onChange={handleChange}
-                                placeholder="Describe tu objetivo de entrenamiento"
-                                rows="4"
-                            ></textarea>
-                        </div>
-
-                        <button 
-                            type="submit" 
-                            className="btn-edit" 
-                            disabled={loading}
-                        >
-                            {loading ? 'Guardando...' : 'Guardar cambios'}
-                        </button>
-                    </form>
+        <div className="ed-pagina ed-marco perfil">
+            <header className="perfil-cabecera ed-ancho">
+                <div>
+                    <h1>Editar perfil</h1>
+                    <p>Tu edad, peso, altura y objetivo. El nombre y el email no se pueden cambiar.</p>
                 </div>
-            </div>
+                <div className="perfil-cabecera-botones">
+                    <button type="button" className="perfil-boton-claro" onClick={() => navigate('/perfil')}>Volver</button>
+                </div>
+            </header>
+
+            {error && <p className="perfil-aviso">{error}</p>}
+
+            <section className="perfil-bloque">
+                <form className="editar-perfil-form" onSubmit={handleSubmit}>
+                    {campo('Nombre', 'nombre', { type: 'text', disabled: true })}
+                    <div className="editar-perfil-ancho-2">
+                        {campo('Email', 'email', { type: 'email', disabled: true })}
+                    </div>
+                    {campo('Edad', 'edad', { type: 'number', placeholder: 'Ej: 25', ref: edadInputRef })}
+                    {campo('Peso (kg)', 'peso', { type: 'number', placeholder: 'Ej: 75' })}
+                    {campo('Altura (cm)', 'altura', { type: 'number', placeholder: 'Ej: 180' })}
+                    <div className="ed-campo editar-perfil-ancho">
+                        <label htmlFor="objetivo">Objetivo</label>
+                        <textarea
+                            id="objetivo"
+                            name="objetivo"
+                            className="ed-input"
+                            value={user.objetivo ?? ''}
+                            onChange={handleChange}
+                            placeholder="Describe tu objetivo de entrenamiento"
+                            rows="4"
+                        ></textarea>
+                    </div>
+                    <button type="submit" className="ed-boton editar-perfil-guardar" disabled={loading}>
+                        {loading ? 'Guardando…' : 'Guardar cambios'}
+                    </button>
+                </form>
+            </section>
+
             <Toast
                 isVisible={toast.visible}
                 message={toast.text}

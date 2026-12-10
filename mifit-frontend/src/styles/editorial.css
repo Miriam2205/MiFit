@@ -1,0 +1,261 @@
+/* ===========================================================
+   ESTILO EDITORIAL (home y "Ver todos los entrenamientos")
+   Fondo claro tipo papel, bloques de color plano con esquinas redondeadas,
+   titulares grandes en Outfit y etiquetas en letra monoespaciada.
+   El morado del logo se usa solo como acento.
+   =========================================================== */
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* COLORES (cámbialos aquí y cambian en las dos páginas) */
+.ed-pagina {
+  --ed-papel: #f4f2ee;
+  --ed-papel-2: #e9e6df;
+  --ed-tinta: #1e1033;      /* el oscuro del logo */
+  --ed-gris: #6d6878;
+  --ed-linea: rgba(30, 16, 51, 0.14);
+  --ed-salvia: #d9dfd2;
+  --ed-piedra: #9aa59d;
+  --ed-morado: #a855f7;     /* el morado del logo */
+  --ed-morado-oscuro: #7c3aed;
+  /* Antes era letra de máquina; ahora todo va en Outfit */
+  --ed-mono: 'Outfit', system-ui, sans-serif;
+
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--ed-tinta);
+}
+
+body:has(.ed-pagina) {
+  background: #f4f2ee;
+}
+
+/* Menú a juego con el papel */
+body:has(.ed-pagina) .Navbar {
+  background: rgba(244, 242, 238, 0.92);
+  border-bottom: 1px solid rgba(30, 16, 51, 0.08);
+  box-shadow: none;
+}
+
+/* Pie de página oscuro y plano */
+body:has(.ed-pagina) .Footer {
+  background: #1e1033;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Etiqueta pequeña (Outfit SemiBold) */
+.ed-mono {
+  font-family: var(--ed-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Cinta de texto que se mueve sola */
+.ed-cinta {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ed-morado);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ed-cinta-pista {
+  display: inline-flex;
+  padding: 7px 0;
+  animation: ed-cinta-mover 40s linear infinite;
+}
+
+.ed-cinta-pista span {
+  padding-right: 2.5em;
+}
+
+@keyframes ed-cinta-mover {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-cinta-pista { animation: none; }
+}
+
+/* Botones */
+.ed-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--ed-morado);
+  color: #ffffff;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.ed-boton:hover {
+  color: #ffffff;
+  background: var(--ed-morado-oscuro);
+}
+
+.ed-boton--claro {
+  background: #ffffff;
+  color: var(--ed-tinta);
+}
+
+.ed-boton--claro:hover {
+  background: var(--ed-papel-2);
+  color: var(--ed-tinta);
+}
+
+.ed-enlace {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.ed-enlace:hover {
+  color: var(--ed-morado);
+}
+
+/* MARCO COMÚN DE LAS PÁGINAS EDITORIALES
+   Ocupa todo el ancho. Los bloques llevan 10px de margen a los lados,
+   salvo los que tienen la clase .ed-ancho (portada, cinta…), que van de lado a lado. */
+.ed-marco {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: -1.5rem;
+  padding-bottom: 10px;
+}
+
+.ed-marco > *:not(.ed-ancho) {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.ed-ancho {
+  border-radius: 0 !important;
+}
+
+/* Aparecer al hacer scroll (se activa con la clase .visible) */
+.ed-aparece {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.visible .ed-aparece,
+.ed-aparece.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-aparece {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- FORMULARIOS (Añadir entrenamiento) ---------- */
+.ed-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ed-campo label {
+  color: var(--ed-gris);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ed-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--ed-linea);
+  border-radius: 10px;
+  background: var(--ed-papel);
+  color: var(--ed-tinta);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ed-input:focus {
+  outline: none;
+  border-color: var(--ed-morado);
+  background: #ffffff;
+}
+
+button.ed-boton {
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- TODO RECTANGULAR ----------
+   Quita las esquinas redondeadas en toda la web (tarjetas, botones, etiquetas, menú, formularios…).
+   Solo se quedan redondos los puntos de "Cómo funciona", las fotos de perfil y el icono de usuario.
+   Si algún día quieres volver a las esquinas redondeadas, borra este bloque. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+.inicio-metodo-punto,
+.comunidad-avatar,
+.usuario-link,
+.usuario-link svg {
+  border-radius: 50% !important;
+}
+
+/* ---------- IMÁGENES DE WGER (dibujos sobre fondo blanco: se ven enteros) ---------- */
+.media-wger {
+  background: #ffffff !important;
+}
+
+.media-wger img {
+  object-fit: contain !important;
+}
+
+.credito-wger {
+  margin: 6px 0 0;
+  color: var(--ed-gris, #6d6878);
+  font-size: 12px;
+}
+
+.credito-wger a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

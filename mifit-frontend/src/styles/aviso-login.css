@@ -1,0 +1,171 @@
+/* AVISO "INICIA SESIÓN" AL PULSAR AÑADIR ENTRENAMIENTO
+   Estilo oscuro + cristal morado, con la fuente Outfit */
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fuentes/Outfit-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* FONDO OSCURO QUE TAPA LA PÁGINA */
+.aviso-login-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(11, 10, 18, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: aviso-login-aparecer 0.2s ease;
+}
+
+/* TARJETA DE CRISTAL */
+.aviso-login-tarjeta {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 40px 34px 32px;
+  text-align: center;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 400;
+  color: #ffffff;
+  background:
+    radial-gradient(400px 220px at 50% 0%, rgba(168, 85, 247, 0.28), transparent 70%),
+    rgba(26, 22, 38, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  animation: aviso-login-subir 0.25s ease;
+}
+
+.aviso-login-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  font-size: 26px;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+/* TÍTULO EN OUTFIT BOLD */
+.aviso-login-tarjeta h3 {
+  margin: 0 0 10px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+/* TEXTO EN OUTFIT REGULAR */
+.aviso-login-tarjeta p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(233, 213, 255, 0.85);
+}
+
+/* BOTÓN MORADO */
+.aviso-login-boton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  color: #ffffff;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.aviso-login-boton:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.5);
+}
+
+/* TEXTO DE REGISTRO */
+.aviso-login-tarjeta .aviso-login-registro {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.aviso-login-enlace {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #d8b4fe;
+  cursor: pointer;
+}
+
+.aviso-login-enlace:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* BOTÓN X PARA CERRAR */
+.aviso-login-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.aviso-login-cerrar:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+@keyframes aviso-login-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aviso-login-subir {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .aviso-login-tarjeta {
+    padding: 34px 22px 26px;
+  }
+
+  .aviso-login-tarjeta h3 {
+    font-size: 19px;
+  }
+}

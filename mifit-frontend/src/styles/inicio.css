@@ -1,0 +1,540 @@
+/* ===========================================================
+   HOME (estilo editorial, ver editorial.css para colores y fuentes)
+   =========================================================== */
+
+/* El marco (ancho completo y separación entre bloques) está en editorial.css (.ed-marco) */
+
+/* Bloques: todos con las mismas esquinas */
+.inicio-portada,
+.inicio-carrusel,
+.inicio-metodo,
+.inicio-cuenta,
+.inicio-guia {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Cabecera de cada bloque */
+.inicio-bloque-cabecera {
+  margin-bottom: 28px;
+}
+
+.inicio-bloque-cabecera h2 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.inicio-bloque-cabecera--fila {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- PORTADA ---------- */
+.inicio-portada {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: clamp(420px, 62vh, 640px);
+  padding: 48px clamp(20px, 4vw, 64px) clamp(24px, 3vw, 44px);
+  background-color: var(--ed-tinta);
+  background-size: cover;
+  background-position: center 40%;
+  color: #ffffff;
+}
+
+/* Oscurece la foto solo por donde va el texto */
+.inicio-portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(10, 8, 14, 0.75) 0%, rgba(10, 8, 14, 0.2) 45%, rgba(10, 8, 14, 0) 70%),
+    linear-gradient(90deg, rgba(10, 8, 14, 0.55) 0%, rgba(10, 8, 14, 0) 55%);
+}
+
+.inicio-portada-texto {
+  position: relative;
+}
+
+.inicio-titulo {
+  margin: 0;
+  font-size: clamp(3.2rem, 7.5vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.inicio-portada-intro {
+  max-width: 680px;
+  margin: 28px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.inicio-portada-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.inicio-portada-enlace {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.inicio-portada-enlace:hover {
+  color: #ffffff;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- CARRUSEL DE CATEGORÍAS ---------- */
+.inicio-carrusel {
+  padding: clamp(24px, 3vw, 40px) 0 clamp(24px, 3vw, 40px) clamp(20px, 3vw, 48px);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.inicio-carrusel .inicio-bloque-cabecera {
+  margin-bottom: 22px;
+  padding-right: clamp(20px, 3vw, 48px);
+}
+
+.inicio-carrusel-controles {
+  display: flex;
+  gap: 6px;
+}
+
+.inicio-carrusel-controles button {
+  width: 52px;
+  height: 40px;
+  border: 1px solid var(--ed-tinta);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ed-tinta);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.inicio-carrusel-controles button:hover {
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+/* Fila que se desliza (con el ratón, el dedo o los botones) */
+.inicio-carrusel-pista {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 clamp(20px, 3vw, 48px) 4px 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.inicio-carrusel-pista::-webkit-scrollbar {
+  display: none;
+}
+
+.inicio-tarjeta {
+  position: relative;
+  flex: 0 0 clamp(280px, 27vw, 420px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ed-tinta);
+  color: #ffffff;
+  scroll-snap-align: start;
+}
+
+/* Foto a sangre que ocupa toda la tarjeta */
+.inicio-tarjeta-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.6s ease;
+}
+
+.inicio-tarjeta:hover .inicio-tarjeta-foto {
+  transform: scale(1.04);
+}
+
+/* Oscurece solo la parte de abajo, donde va el texto */
+.inicio-tarjeta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 8, 14, 0.88) 0%, rgba(10, 8, 14, 0.55) 32%, rgba(10, 8, 14, 0) 58%);
+  pointer-events: none;
+}
+
+.inicio-tarjeta-texto {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px;
+}
+
+.inicio-tarjeta-texto h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.inicio-tarjeta-texto p {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rutinas de la categoría: todas en una línea (se desliza si no caben) */
+.inicio-tarjeta-enfoques {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.inicio-tarjeta-enfoques::-webkit-scrollbar {
+  display: none;
+}
+
+.inicio-tarjeta-enfoques a {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.15s ease;
+}
+
+.inicio-tarjeta-enfoques a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Pie: número de rutinas a la izquierda y botón blanco a la derecha */
+.inicio-tarjeta-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.inicio-tarjeta-pie strong {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.inicio-tarjeta-boton {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ed-tinta);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.inicio-tarjeta-boton:hover {
+  background: var(--ed-morado);
+  color: #ffffff;
+}
+
+/* ---------- MÉTODO + CUENTA ---------- */
+.inicio-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.inicio-metodo {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.inicio-metodo > .ed-mono {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Zona de la curva: los puntos y textos se colocan con --x y --y */
+.inicio-metodo-grafico {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  margin: 16px 0 90px;
+}
+
+.inicio-metodo-grafico svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ed-morado);
+  /* La curva se descubre de izquierda a derecha */
+  clip-path: inset(-10px 100% -10px 0);
+}
+
+.inicio-metodo.visible .inicio-metodo-grafico svg {
+  clip-path: inset(-10px 0 -10px 0);
+  transition: clip-path var(--duracion) cubic-bezier(0.45, 0, 0.25, 1) 0.2s;
+}
+
+.inicio-metodo-grafico ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio-metodo-grafico li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(min(32%, 97% - var(--x)));
+}
+
+/* Punto sobre la curva */
+.inicio-metodo-punto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ed-morado);
+  box-shadow: 0 0 0 5px var(--ed-tinta);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition-delay: var(--retraso);
+}
+
+.inicio-metodo.visible .inicio-metodo-punto {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Texto debajo y a la derecha del punto (la curva sube por encima) */
+.inicio-metodo-texto {
+  display: block;
+  padding: 18px 0 0 4px;
+  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--retraso) + 0.1s);
+}
+
+.inicio-metodo-texto small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ed-morado);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inicio-metodo.visible .inicio-metodo-texto {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-metodo-grafico svg,
+  .inicio-metodo.visible .inicio-metodo-grafico svg { clip-path: none; transition: none; }
+  .inicio-metodo-punto { transform: translate(-50%, -50%) scale(1); transition: none; }
+  .inicio-metodo-texto { opacity: 1; transform: none; transition: none; }
+}
+
+/* En pantallas estrechas la curva no cabe bien: los pasos van en lista */
+@media (max-width: 1250px) and (min-width: 1001px), (max-width: 640px) {
+  .inicio-metodo-grafico {
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .inicio-metodo-grafico svg {
+    display: none;
+  }
+
+  .inicio-metodo-grafico li {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+    padding: 14px 0 14px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .inicio-metodo-punto {
+    top: 50%;
+    left: 7px;
+  }
+
+  .inicio-metodo-texto {
+    padding: 0;
+  }
+}
+
+.inicio-cuenta {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--ed-salvia);
+}
+
+.inicio-cuenta > .ed-mono {
+  color: #4f5a52;
+}
+
+.inicio-cuenta h2 {
+  max-width: 560px;
+  margin: 16px 0 0;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.inicio-cuenta p {
+  max-width: 440px;
+  margin: 16px 0 0;
+  color: #3f4741;
+}
+
+.inicio-cuenta-botones {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+/* ---------- GUÍA ---------- */
+.inicio-guia {
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 48px);
+  background: var(--ed-papel-2);
+}
+
+.inicio-articulos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+}
+
+.inicio-articulo {
+  display: flex;
+  flex-direction: column;
+  color: var(--ed-tinta);
+}
+
+.inicio-articulo:hover {
+  color: var(--ed-tinta);
+}
+
+.inicio-articulo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  transition: opacity 0.2s ease;
+}
+
+.inicio-articulo:hover img {
+  opacity: 0.88;
+}
+
+.inicio-articulo .ed-mono {
+  color: var(--ed-gris);
+}
+
+.inicio-articulo h3 {
+  margin: 8px 0 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.inicio-articulo:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.inicio-articulo p {
+  margin: 8px 0 0;
+  color: var(--ed-gris);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- PANTALLAS MEDIANAS ---------- */
+@media (max-width: 1000px) {
+  .inicio-dos {
+    grid-template-columns: 1fr;
+  }
+
+
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 700px) {
+  .inicio-portada {
+    min-height: 78vh;
+  }
+
+  .inicio-tarjeta {
+    flex-basis: 78vw;
+  }
+
+  .inicio-articulos {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-bloque-cabecera--fila {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

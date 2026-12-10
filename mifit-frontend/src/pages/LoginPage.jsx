@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import "../styles/login-page.css"
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 export const Login = () => {
   const API_URL = import.meta.env.VITE_EXPRESS || import.meta.env.VITE_API_URL 
@@ -13,6 +14,8 @@ export const Login = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
+  //Estado para mostrar u ocultar la contraseña con el icono del ojo
+  const [verPassword, setVerPassword] = useState(false)
 
   //Usamos el useEffect para cargar el último email usado desde el localStorage
   useEffect(() => {
@@ -66,7 +69,12 @@ export const Login = () => {
 
         <input className="inputformulario" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
 
-        <input className="inputformulario" type="password" placeholder="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <div className="password-wrapper">
+          <input className="inputformulario" type={verPassword ? "text" : "password"} placeholder="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <button type="button" className="ver-password" onClick={() => setVerPassword(!verPassword)} aria-label={verPassword ? "Ocultar contraseña" : "Mostrar contraseña"}>
+            {verPassword ? <FiEyeOff /> : <FiEye />}
+          </button>
+        </div>
 
         <button className="submit-button" type="submit">
           Iniciar Sesión

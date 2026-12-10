@@ -1,0 +1,654 @@
+/* ===========================================================
+   PÁGINAS DE RUTINA (abdominales, pierna, torso…)
+   Mismo estilo editorial que la home: ver editorial.css para colores y fuentes.
+   =========================================================== */
+
+/* Colores de cada nivel (planos, sin brillo) */
+.rut {
+  --rut-facil: #e3eddd;
+  --rut-facil-fuerte: #4f7a43;
+  --rut-intermedio: #f3e8cf;
+  --rut-intermedio-fuerte: #9a6b12;
+  --rut-dificil: #f3dcd8;
+  --rut-dificil-fuerte: #a8402f;
+}
+
+/* ---------- PORTADA ---------- */
+.rut-portada {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: clamp(360px, 52vh, 560px);
+  padding: 48px clamp(20px, 4vw, 64px) clamp(24px, 3vw, 44px);
+  background-color: var(--ed-tinta);
+  background-size: cover;
+  background-position: center 35%;
+  color: #ffffff;
+}
+
+.rut-portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(10, 8, 14, 0.8) 0%, rgba(10, 8, 14, 0.25) 50%, rgba(10, 8, 14, 0.05) 80%),
+    linear-gradient(90deg, rgba(10, 8, 14, 0.5) 0%, rgba(10, 8, 14, 0) 60%);
+}
+
+.rut-portada-texto,
+.rut-cifras {
+  position: relative;
+}
+
+.rut-migas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rut-migas a {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+}
+
+.rut-migas a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rut-portada h1 {
+  margin: 16px 0 0;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.rut-portada p {
+  max-width: 460px;
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.rut-cifras {
+  display: flex;
+  gap: clamp(20px, 3vw, 48px);
+  margin: 0;
+}
+
+.rut-cifras div {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.rut-cifras dt {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rut-cifras dd {
+  margin: 6px 0 0;
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- ELEGIR ENFOQUE Y NIVEL ---------- */
+.rut-bloque {
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 3vw, 48px);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+/* Enfoques: columnas de texto, el elegido en oscuro */
+.rut-enfoques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.rut-enfoque {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--ed-papel);
+  color: var(--ed-tinta);
+  transition: background 0.15s ease;
+}
+
+.rut-enfoque:hover {
+  color: var(--ed-tinta);
+  background: var(--ed-papel-2);
+}
+
+.rut-enfoque .ed-mono {
+  color: var(--ed-gris);
+}
+
+.rut-enfoque strong {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.rut-enfoque small {
+  color: var(--ed-gris);
+  font-size: 14px;
+}
+
+.rut-enfoque.activo {
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.rut-enfoque.activo .ed-mono,
+.rut-enfoque.activo small {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rut-bloque-cabecera {
+  margin-bottom: 20px;
+}
+
+.rut-bloque-cabecera .ed-mono {
+  color: var(--ed-gris);
+}
+
+.rut-bloque-cabecera h2 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Niveles: tarjetas con foto a sangre, como las del carrusel de la home */
+.rut-niveles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rut-tarjeta {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.rut-tarjeta-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.6s ease;
+}
+
+.rut-tarjeta:hover .rut-tarjeta-foto {
+  transform: scale(1.04);
+}
+
+.rut-tarjeta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 8, 14, 0.92) 0%, rgba(10, 8, 14, 0.7) 38%, rgba(10, 8, 14, 0) 66%);
+  pointer-events: none;
+}
+
+.rut-tarjeta-texto {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px;
+}
+
+.rut-tarjeta-texto h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Cuadradito con el color del nivel */
+.rut-tarjeta-marca {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.rut-tarjeta--facil .rut-tarjeta-marca { background: #86c574; }
+.rut-tarjeta--intermedio .rut-tarjeta-marca { background: #f0b941; }
+.rut-tarjeta--dificil .rut-tarjeta-marca { background: #f07b67; }
+
+.rut-tarjeta-texto p {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Datos en una línea, como las rutinas de las tarjetas de la home */
+.rut-tarjeta-datos {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.rut-tarjeta-datos span {
+  flex-shrink: 0;
+  max-width: 60%;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.rut-tarjeta-datos span:last-child {
+  flex-shrink: 1;
+}
+
+.rut-tarjeta-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+}
+
+.rut-tarjeta-pie strong {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.rut-tarjeta-boton {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ed-tinta);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rut-tarjeta-boton:hover {
+  background: var(--ed-morado);
+  color: #ffffff;
+}
+
+/* Toda la tarjeta se puede pulsar: el botón la cubre entera de forma invisible */
+.rut-tarjeta-boton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ---------- BARRA DE NIVEL (pegada arriba al bajar) ---------- */
+.rut-barra {
+  position: sticky;
+  top: calc(var(--navbar-height, 88px) + 8px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 12px;
+  background: var(--ed-papel-2);
+}
+
+.rut-barra-volver {
+  color: var(--ed-tinta);
+  font-weight: 600;
+}
+
+.rut-barra-volver:hover {
+  color: var(--ed-morado);
+}
+
+.rut-barra-material {
+  flex: 1;
+  color: var(--ed-gris);
+}
+
+.rut-barra-niveles {
+  display: flex;
+  gap: 4px;
+}
+
+.rut-nivel-boton {
+  padding: 9px 16px;
+  border-radius: 8px;
+  color: var(--ed-tinta);
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.rut-nivel-boton:hover {
+  color: var(--ed-tinta);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.rut-nivel-boton.activo {
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+/* ---------- PESTAÑAS DE DÍAS (rutinas por días, como Calistenia) ---------- */
+.rut-dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  scroll-margin-top: calc(var(--navbar-height, 88px) + 80px);
+}
+
+.rut-dias button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ed-tinta);
+  font-family: 'Outfit', system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.rut-dias button .ed-mono {
+  color: var(--ed-gris);
+}
+
+.rut-dias button strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rut-dias button:hover {
+  background: var(--ed-papel-2);
+}
+
+.rut-dias button.activo {
+  background: var(--ed-tinta);
+  color: #ffffff;
+}
+
+.rut-dias button.activo .ed-mono {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- CADA EJERCICIO ---------- */
+.rut-ejercicio {
+  display: grid;
+  grid-template-columns: minmax(260px, 40%) 1fr;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(14px, 1.6vw, 22px);
+  border-radius: 14px;
+  background: var(--ed-papel-2); /* todos los ejercicios en beige */
+}
+
+.rut-media {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--navbar-height, 88px) + 80px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ed-papel-2);
+}
+
+.rut-media img,
+.rut-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rut-media-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+
+.rut-media-doble img,
+.rut-media-doble video {
+  min-width: 0;
+}
+
+.rut-media-vacia {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ed-gris);
+}
+
+.rut-ejercicio-info {
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.rut-ejercicio-tipo {
+  color: var(--ed-gris);
+}
+
+.rut-ejercicio h2 {
+  margin: 10px 0 0;
+  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.rut-ejercicio-descripcion {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: var(--ed-gris);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Series, reps y descanso */
+.rut-ejercicio-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+.rut-ejercicio-datos div {
+  padding-top: 10px;
+  border-top: 1px solid var(--ed-tinta);
+}
+
+.rut-ejercicio-datos dt {
+  color: var(--ed-gris);
+}
+
+.rut-ejercicio-datos dd {
+  margin: 6px 0 0;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Instrucciones y notas */
+.rut-instrucciones {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.rut-instrucciones h3 {
+  margin: 0 0 10px;
+  color: var(--ed-gris);
+  font-weight: 400;
+}
+
+.rut-instrucciones ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.rut-instrucciones li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.rut-instrucciones li::marker {
+  color: var(--ed-morado);
+  font-weight: 600;
+}
+
+.rut-notas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rut-nota {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.rut-nota strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 400;
+}
+
+.rut-nota--consejo {
+  background: var(--ed-salvia);
+}
+
+.rut-nota--consejo strong {
+  color: #3f5a3a;
+}
+
+.rut-nota--error {
+  background: var(--rut-dificil);
+}
+
+.rut-nota--error strong {
+  color: var(--rut-dificil-fuerte);
+}
+
+/* ---------- FINAL ---------- */
+.rut-final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 48px);
+  border-radius: 14px;
+  background: var(--ed-salvia);
+}
+
+.rut-final h2 {
+  flex: 1;
+  min-width: 260px;
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- PANTALLAS MEDIANAS ---------- */
+@media (max-width: 1000px) {
+  .rut-niveles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rut-portada {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rut-ejercicio {
+    grid-template-columns: 1fr;
+  }
+
+  .rut-media {
+    position: relative;
+    top: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .rut-instrucciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 700px) {
+  .rut-niveles {
+    grid-template-columns: 1fr;
+  }
+
+  .rut-barra {
+    position: static;
+    padding: 10px;
+  }
+
+  .rut-barra-niveles {
+    width: 100%;
+  }
+
+  .rut-nivel-boton {
+    flex: 1;
+    text-align: center;
+  }
+
+  .rut-cifras {
+    flex-wrap: wrap;
+  }
+}
