@@ -522,7 +522,8 @@
 /* ---------- MÓVIL ---------- */
 @media (max-width: 700px) {
   .inicio-portada {
-    min-height: 78vh;
+    min-height: min(58vh, 460px);
+    padding-top: 32px;
   }
 
   .inicio-tarjeta {
